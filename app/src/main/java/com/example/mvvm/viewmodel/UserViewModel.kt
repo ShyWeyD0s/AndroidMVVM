@@ -7,7 +7,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import com.example.mvvm.model.User
 import com.example.mvvm.repository.UserRepository
-
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 // Estado sellado para representar los distintos estados de la UI
 sealed class UiState {
@@ -40,6 +42,27 @@ class UserViewModel(
                 _uiState.value = UiState.Success(users)
             } catch (e: Exception) {
                 _uiState.value = UiState.Error(e.message ?: "Error desconocido")
+            }
+        }
+    }
+
+
+    // Lógica para obtener los usuarios filtrados
+    var searchQuery by mutableStateOf("")
+        private set
+
+    fun updateSearchQuery(newQuery: String) {
+        searchQuery = newQuery
+    }
+
+
+    fun getFilteredUsers(allUsers: List<User>): List<User> {
+        return if (searchQuery.isEmpty()) {
+            allUsers
+        } else {
+            allUsers.filter {
+                it.name.contains(searchQuery, ignoreCase = true) ||
+                        it.email.contains(searchQuery, ignoreCase = true)
             }
         }
     }

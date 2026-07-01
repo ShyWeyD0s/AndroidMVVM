@@ -11,9 +11,10 @@ class UserRepository {
         return listOf(
 
             User(1, "Ana García", "ana@email.com"),
-
             User(2, "Luis Pérez", "luis@email.com"),
-            User(3, "Marta Díaz", "marta@email.com")
+            User(3, "Marta Díaz", "marta@email.com"),
+            User(4, "Juanito Alimaña", "juanitoalimaña@email.com")
+
         )
     }
 }
