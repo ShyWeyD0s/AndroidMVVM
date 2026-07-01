@@ -49,6 +49,7 @@ dependencies {
     // ViewModel y StateFlow
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx.v2110)
+    implementation(libs.androidx.navigation.compose)
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)
     testImplementation(libs.junit)

@@ -27,11 +27,10 @@ class UserViewModel(
 
     private val _uiState = MutableStateFlow<UiState>(UiState.Loading)
     val uiState: StateFlow<UiState> = _uiState
-
     init {
         loadUsers()
     }
-
+    //Para manejar la carga de datos
     fun loadUsers() {
 
         viewModelScope.launch {
@@ -54,8 +53,7 @@ class UserViewModel(
     fun updateSearchQuery(newQuery: String) {
         searchQuery = newQuery
     }
-
-
+    // obtiene los usuarios buscados, en caso de que este vacío el campo de búsqueda muestra todos los usuarios
     fun getFilteredUsers(allUsers: List<User>): List<User> {
         return if (searchQuery.isEmpty()) {
             allUsers
@@ -66,4 +64,17 @@ class UserViewModel(
             }
         }
     }
+    // Para buscar por id
+    fun getUserById(userId: Int): User? {
+        val currentState = uiState.value
+        // imprime el estado para ver qué está pasando
+        println("Estado de detailedScreem $currentState")
+
+        return if (currentState is UiState.Success) {
+            currentState.users.find { it.id == userId }
+        } else {
+            null
+        }
+    }
 }
+
